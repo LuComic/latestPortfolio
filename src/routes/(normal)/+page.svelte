@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { SquareArrowOutUpRight } from '@lucide/svelte';
+	import portrait from '$lib/assets/about.webp?inline';
 	import SvelteSeo from 'svelte-seo';
 </script>
 
@@ -8,10 +9,6 @@
 	description="About page for Lukas Jääger's portfolio"
 	keywords="portfolio, dev, lukas, jaager, coding"
 />
-
-<svelte:head>
-	<link rel="preload" as="image" href="/pictures/about_image.JPG" />
-</svelte:head>
 
 <h2 class="text-xl font-medium text-(--headings) md:text-2xl">About</h2>
 <p class="text-base md:text-lg 2xl:text-xl">
@@ -34,7 +31,7 @@
 </p>
 
 <div class="mt-6 flex w-full grid-cols-2 flex-col items-start gap-10 md:grid">
-	<img src="/pictures/about_image.JPG" alt="Me graduating" class="w-100" />
+	<img src={portrait} width="800" height="451" decoding="sync" alt="Me graduating" class="w-100" />
 	<nav aria-labelledby="check-out-next" class="flex flex-col items-start justify-start gap-6">
 		<h2 id="check-out-next" class="text-xl font-medium text-(--headings) md:text-2xl">
 			Check out next
