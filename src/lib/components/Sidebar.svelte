@@ -59,7 +59,9 @@
 
 <!--Nav for mobile-->
 <button
-	class="fixed top-3 right-3 z-10 block cursor-pointer p-2 lg:hidden"
+	class={`${expandable ? 'fixed' : 'absolute'} top-3 right-3 z-10 block cursor-pointer p-2.5 lg:hidden`}
+	aria-label="Toggle navigation"
+	aria-expanded={isOpen}
 	onclick={(e) => {
 		isOpen = !isOpen;
 		e.stopPropagation();

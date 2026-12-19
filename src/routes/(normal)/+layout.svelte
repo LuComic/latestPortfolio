@@ -43,7 +43,7 @@
 
 <div class="scrollable flex h-dvh w-screen flex-col items-center justify-center">
 	<div
-		class={`flex h-full w-full flex-col items-start justify-start overflow-scroll px-4 pb-4 lg:grid ${!thoughtBigScreen ? 'grid-cols-5 lg:h-2/3 lg:max-w-3/4 lg:p-0 xl:max-w-2/3' : 'grid-cols-6'}`}
+		class={`relative flex h-full w-full flex-col items-start justify-start overflow-scroll px-4 pb-4 lg:grid ${!thoughtBigScreen ? 'grid-cols-5 lg:h-2/3 lg:max-w-3/4 lg:p-0 xl:max-w-2/3' : 'grid-cols-6'}`}
 		bind:this={container}
 		onscroll={() => {
 			registerScroll();
@@ -57,10 +57,11 @@
 			{#if !page.url.pathname.includes('/thoughts/')}
 				<a
 					href="/"
-					class="name-header w-full bg-(--background) pt-4 pb-2 text-3xl text-(--headings) lg:mb-4 lg:py-0 lg:text-4xl"
+					class="name-header w-full bg-(--background) pt-4 pb-2 text-[min(7.5vw,1.875rem)] leading-9 text-(--headings) lg:mb-4 lg:py-0 lg:text-4xl"
 				>
 					<h1>
-						Lukas Jääger <span class="pr-8 text-(--gray-text)">Developer & Designer</span>
+						<span class="block pr-12 md:inline md:pr-0">Lukas Jääger</span>
+						<span class="block text-(--gray-text) md:inline md:pr-12 lg:pr-8">Developer & Designer</span>
 					</h1>
 				</a>
 			{:else}
