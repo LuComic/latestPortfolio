@@ -12,10 +12,9 @@ export type thoughtType = {
 export type experienceType = {
 	id: number;
 	header: string;
-	info: string[];
-	links?: {
-		name: string;
-		link: string;
+	infoList: {
+		info: { text: string };
+		links?: { word: string; link: string }[];
 	}[];
 };
 
@@ -48,26 +47,42 @@ export const experience: experienceType[] = [
 	{
 		id: 1,
 		header: 'Web development',
-		info: ['Svelte 5', 'Next.js', 'HTML, CSS, JS and TS'],
-		links: [{ name: 'Project Course (StreamList project)', link: '/certificates/project-cert.pdf' }]
+		infoList: [
+			{ info: { text: 'Svelte 5' } },
+			{ info: { text: 'Next.js' } },
+			{ info: { text: 'HTML, CSS, JS and TS' } },
+			{
+				info: { text: 'Project Course (StreamList project)' },
+				links: [
+					{ word: 'Project Course (StreamList project)', link: '/certificates/project-cert.pdf' }
+				]
+			}
+		]
 	},
 	{
 		id: 2,
 		header: 'Other skills',
-		info: ['Python', 'Git', 'Figma']
+		infoList: [{ info: { text: 'Python' } }, { info: { text: 'Git' } }, { info: { text: 'Figma' } }]
 	},
 	{
 		id: 4,
 		header: 'Hackathons and other events',
-		info: [
-			'NewWorkTech - 3rd Place: Redesigned and prototyped a new application flow for diverse applicants, earning an award for accessibility and UX design.'
-		],
-		links: [{ name: 'NewWorktech UX award', link: '/certificates/newworktech.pdf' }]
+		infoList: [
+			{
+				info: {
+					text: 'NewWorkTech - 3rd Place: Redesigned and prototyped a new application flow for diverse applicants, earning an award for accessibility and UX design. The NewWorkTech UX award'
+				},
+				links: [{ word: 'The NewWorkTech UX award', link: '/certificates/newworktech.pdf' }]
+			}
+		]
 	},
 	{
 		id: 5,
 		header: 'Jobs',
-		info: ['2025 summer -> present work at Mikkeller Old Town', '2024 summer worked at Nike']
+		infoList: [
+			{ info: { text: '2025 summer -> present work at Mikkeller Old Town' } },
+			{ info: { text: '2024 summer worked at Nike' } }
+		]
 	}
 ];
 

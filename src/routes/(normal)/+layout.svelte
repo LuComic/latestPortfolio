@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './layout.css';
+	import { afterNavigate } from '$app/navigation';
 	import Sidebar from '$lib/components/Sidebar.svelte';
 	import WorkhalPopUp from '$lib/components/WorkhalPopUp.svelte';
 	import { page } from '$app/state';
@@ -18,6 +19,13 @@
 	const measure = () => {
 		height = container.scrollHeight - container.clientHeight;
 	};
+
+	afterNavigate(({ to }) => {
+		if (to?.url.hash) return;
+		container.scrollTo(0, 0);
+		registerScroll();
+		measure();
+	});
 
 	let percent = $derived(height > 0 ? Math.max(0, Math.min(100, (scroll / height) * 100)) : 0);
 
@@ -52,7 +60,7 @@
 					class="name-header w-full bg-(--background) pt-4 pb-2 text-3xl text-(--headings) lg:mb-4 lg:py-0 lg:text-4xl"
 				>
 					<h1>
-						Lukas Jääger <span class="pr-8 text-(--gray-text)">Web Developer</span>
+						Lukas Jääger <span class="pr-8 text-(--gray-text)">Developer & Designer</span>
 					</h1>
 				</a>
 			{:else}

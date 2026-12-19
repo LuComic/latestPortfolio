@@ -4,16 +4,17 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 
-	let popUp = $derived(page.url.pathname !== '/colors');
+	let dismissed = $state(false);
 	let mounted = $state(false);
 
 	onMount(() => {
+		dismissed = sessionStorage.getItem('workhalDismissed') === 'true';
 		mounted = true;
 	});
 </script>
 
 {#if mounted}
-	{#if popUp}
+	{#if !dismissed && page.url.pathname !== '/colors'}
 		<div
 			transition:fly={{ x: '100%' }}
 			class="fixed right-0 bottom-0 z-20 flex w-full flex-col items-start justify-start gap-2 border-t border-dashed border-(--gray-text) bg-(--background) p-4 md:right-7 md:bottom-7 md:max-w-sm md:border"
@@ -21,7 +22,11 @@
 			<div class="flex w-full items-start justify-between text-(--headings)">
 				<p class="name-header text-lg md:text-xl">The current project I'm working on</p>
 				<button
-					onclick={() => (popUp = false)}
+					aria-label="Close popup"
+					onclick={() => {
+						dismissed = true;
+						sessionStorage.setItem('workhalDismissed', 'true');
+					}}
 					class="cursor-pointer transition hover:text-(--gray-text)"
 				>
 					<X />

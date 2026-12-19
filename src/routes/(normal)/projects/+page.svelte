@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { projects } from '$lib/data';
-	import type { projectType } from '$lib/data';
+	import { page } from '$app/state';
 	import SvelteSeo from 'svelte-seo';
 	import { ChevronLeft, ChevronRight } from '@lucide/svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
@@ -9,7 +9,11 @@
 		projects.reduce((imgs, prj) => [...imgs, ...prj.pics], [] as string[])
 	);
 
-	let activeProject: projectType | null = $state(null);
+	const projectName = $derived(page.url.searchParams.get('project')?.toLowerCase());
+	const activeProject = $derived(
+		projects.find((project) => project.name.toLowerCase() === projectName)
+	);
+	let title = $derived(activeProject?.name ?? 'Projects');
 </script>
 
 <svelte:head>
@@ -19,21 +23,21 @@
 </svelte:head>
 
 <SvelteSeo
-	title="Projects | Lukas Jääger"
+	title="{title} | Lukas Jääger"
 	description="Projects page for Lukas Jääger's portfolio describing some of his projects"
 	keywords="portfolio, dev, lukas, jaager, coding"
 />
 
-<h2 class="text-xl font-medium text-(--headings) md:text-2xl">Projects</h2>
+<h2 class="text-xl font-medium text-(--headings) md:text-2xl">{title}</h2>
 <div class="flex w-full flex-col items-start justify-start gap-4">
 	{#if activeProject}
-		<button
-			onclick={() => (activeProject = null)}
+		<a
+			href="/projects"
 			class="flex w-max cursor-pointer items-center justify-start gap-1 text-base text-(--gray-text) underline-offset-4 transition hover:underline md:text-lg 2xl:text-xl"
 		>
 			<ChevronLeft size={20} />
 			<p class="font-semibold text-(--gray-text)">Back</p>
-		</button>
+		</a>
 		<div class="flex flex-col items-start justify-start gap-4 text-base md:text-lg 2xl:text-xl">
 			<p>
 				{activeProject.description}
@@ -41,7 +45,7 @@
 			</p>
 			<p>
 				<span class="text-(--gray-text)">- Stack:</span>
-				{#each activeProject.stack as stack, i (stack.length)}
+				{#each activeProject.stack as stack, i (stack)}
 					<span>
 						{stack}
 						{#if i != activeProject.stack.length - 1}
@@ -64,15 +68,15 @@
 		</div>
 	{:else}
 		{#each projects as prj (prj.id)}
-			<button
+			<a
 				class="flex w-max cursor-pointer items-center justify-start gap-2 text-base text-(--gray-text) underline-offset-4 transition hover:underline md:text-lg 2xl:text-xl"
-				onclick={() => (activeProject = prj)}
+				href={`/projects?project=${encodeURIComponent(prj.name.toLowerCase())}`}
 			>
 				<p class="font-semibold text-(--gray-text)">
 					{prj.name}
 				</p>
 				<ChevronRight size={20} />
-			</button>
+			</a>
 		{/each}
 	{/if}
 </div>

@@ -12,22 +12,18 @@
 
 <h2 class="text-xl font-medium text-(--headings) md:text-2xl">About</h2>
 <p class="text-base md:text-lg 2xl:text-xl">
-	19 year old student based in Estonia. I'm constantly learning web development (mainly frontend) in
-	my free time and learned Python in school <a
-		href="/experience"
-		class="text-(--purple-text) transition hover:text-(--purple-hover)">(Certificates)</a
-	>. I also do track and field and am really interested in music.
+	19 year old student based in Estonia. I'm constantly learning web development, design and how to
+	build good software, both at school and in my free time. Besides that I also do track and field
+	and am really interested in music.
 	<br />
 	<br />
-	I currently attend TalTech, studying Informatics and Artificial Intelligence.
-	<a class="text-(--purple-text) transition hover:text-(--purple-hover)" href="/experience">
-		Python programming
-	</a>
-	was provided as an elective course, which i took in 10th and 11th grade. At around the same time I became
+	I currently attend TalTech, studying Informatics and Artificial Intelligence. I started programming
+	in high school, taking Python as an elective in 10th and 11th grade. At around the same time I became
 	interested in web development, which led to the student business
-	<a class="text-(--purple-text) transition hover:text-(--purple-hover)" href="/projects"
-		>NoorteKunst</a
-	> and other projects.
+	<a
+		class="text-(--purple-text) transition hover:text-(--purple-hover)"
+		href="/projects?project=noortekunst">NoorteKunst</a
+	> and several other projects.
 </p>
 
 <div class="mt-6 flex w-full grid-cols-2 flex-col items-start gap-10 md:grid">
