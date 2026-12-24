@@ -72,7 +72,7 @@
 			{/if}
 			<div
 				class="relative flex flex-col items-start justify-start gap-6"
-				class:w-full={page.route.id === '/(normal)/colors'}
+				class:w-full={page.route.id === '/colors'}
 			>
 				{@render children()}
 				<div
